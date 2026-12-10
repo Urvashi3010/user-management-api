@@ -3,6 +3,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 
 const Message = require('../models/Message');
+const Conversation = require('../models/Conversation');
 const auth = require('../middleware/auth');
 const {
     findConversationForUser,
