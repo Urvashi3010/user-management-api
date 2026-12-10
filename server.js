@@ -18,7 +18,9 @@ const express = require('express');
 
 const app = express();
 
-const pubClient = new Redis('redis://127.0.0.1:6379');
+const pubClient = new Redis(
+    process.env.REDIS_URL || 'redis://127.0.0.1:6379'
+);
 const subClient = pubClient.duplicate();
 
 pubClient.on('error', (err) => {
@@ -300,7 +302,7 @@ async function startServer() {
 
         setupChatSocket(io, pubClient);
 
-        httpServer.listen(3000, '127.0.0.1', () => {
+        httpServer.listen(process.env.PORT || 3000, '0.0.0.0', () => {
             console.log("Server is running at http://127.0.0.1:3000");
         });
 
